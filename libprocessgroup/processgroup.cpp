@@ -4,23 +4,17 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#include <string>
-#include <vector>
+#include <processgroup/processgroup.h>  // has SetTaskProfiles
 
-extern "C" {
-bool _Z23CgroupGetControllerPathRKNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPS5_(
-        const std::string& cgroup_name, std::string* path);
 
-bool CgroupGetControllerPath(const std::string& cgroup_name, std::string* path) {
-    return _Z23CgroupGetControllerPathRKNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPS5_(
-            cgroup_name, path);
+
+bool CompatCgroupGetControllerPath(const std::string& cgroup_name, std::string* path) {
+    return CgroupGetControllerPath(cgroup_name, path);
 }
 
-bool _Z15SetTaskProfilesiRKNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEEb(
-        pid_t tid, const std::vector<std::string>& profiles, bool use_fd_cache = false);
+bool CompatSetTaskProfiles(pid_t tid,
+                           const std::vector<std::string>& profiles,
+                           bool use_fd_cache) {
+    return SetTaskProfiles(tid, profiles, use_fd_cache);
+}
 
-bool SetTaskProfiles(pid_t tid, const std::vector<std::string>& profiles, bool use_fd_cache) {
-    return _Z15SetTaskProfilesiRKNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEEb(
-            tid, profiles, use_fd_cache);
-}
-}
